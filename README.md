@@ -1,16 +1,63 @@
-# React + Vite
+CRM Dashboard
+A modern CRM dashboard frontend built with React.js and Vite.
+The project includes an authentication interface and dashboard-focused
+UI components, with reusable styling and interactive frontend elements.
+Features
+- Login and signup interfaces
+- Forgot password modal
+- Social authentication button component
+- Dashboard preview interface
+- Date picker popup component
+- Responsive styling with CSS
+- Component-based React structure
+Note: This repository currently contains the frontend application.
+Backend services, database connectivity, and live authentication
+should only be considered implemented if they are configured
+separately.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Tech Stack
+- React.js --- UI development
+- Vite --- Development server and build tool
+- JavaScript (ES6+) --- Application logic
+- CSS --- Styling
+- ESLint --- Code linting
+Project Structure
+CRM/
+├── public/
+│   └── icons.svg
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── AuthLayout.jsx
+│   │   ├── Dashboard.jsx
+│   │   ├── DashboardPreview.jsx
+│   │   ├── DatePickerPopup.jsx
+│   │   ├── ForgotPasswordModal.jsx
+│   │   ├── LoginForm.jsx
+│   │   ├── SignupForm.jsx
+│   │   └── SocialAuthButtons.jsx
+│   ├── App.css
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── .gitignore
+├── index.html
+├── package.json
+└── vite.config.js
+Getting Started
+1. Clone the repository
+git clone https://github.com/YOUR_USERNAME/CRM-Dashboard.git
+Replace YOUR_USERNAME with your GitHub username.
+2. Open the project folder
+cd CRM-Dashboard
+3. Install dependencies
+npm install
+4. Start the development server
+npm run dev
+Open the local URL shown in your terminal (usually
+http://localhost:5173).
+Contributing
+Contributions and suggestions are welcome. You can fork the repository,
+create a feature branch, and submit a pull request.
+License
+No license has been specified for this project yet.
