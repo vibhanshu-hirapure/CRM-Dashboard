@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, Lock, Eye, EyeOff, ArrowRight, Loader2 } from 'lucide-react';
+import { api } from '../api';
 
 export default function LoginForm({ onSuccess, onOpenForgotModal }) {
   const [email, setEmail] = useState('');
@@ -8,7 +9,7 @@ export default function LoginForm({ onSuccess, onOpenForgotModal }) {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!email.includes('@') || password.length < 6) {
       setError('Sahi email aur kam se kam 6 characters ka password dalein.');
@@ -17,17 +18,22 @@ export default function LoginForm({ onSuccess, onOpenForgotModal }) {
     setError('');
     setLoading(true);
 
-    setTimeout(() => {
+    try {
+      const res = await api.login({ email, password });
+      localStorage.setItem('nexus_token', res.token);
+      localStorage.setItem('nexus_user', JSON.stringify(res.user));
+      onSuccess(res.user);
+    } catch (err) {
+      setError(err.message);
+    } finally {
       setLoading(false);
-      onSuccess({ name: email.split('@')[0], email });
-    }, 800);
+    }
   };
 
   return (
     <form onSubmit={handleSubmit}>
       <div className="form-header">
         <h1>Welcome</h1>
-        
       </div>
 
       {error && <div className="error-box">{error}</div>}

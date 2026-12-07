@@ -9,16 +9,27 @@ import Dashboard from './components/Dashboard';
 
 export default function App() {
   const [isLogin, setIsLogin] = useState(true);
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => {
+    const savedUser = localStorage.getItem('nexus_user');
+    return savedUser ? JSON.parse(savedUser) : null;
+  });
   const [isForgotOpen, setIsForgotOpen] = useState(false);
 
   const handleSocialLogin = (provider) => {
-    setUser({ name: `${provider} User`, email: `user@${provider.toLowerCase()}.com` });
+    const socialUser = { name: `${provider} User`, email: `user@${provider.toLowerCase()}.com` };
+    localStorage.setItem('nexus_user', JSON.stringify(socialUser));
+    setUser(socialUser);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('nexus_token');
+    localStorage.removeItem('nexus_user');
+    setUser(null);
   };
 
   // Login ya Sign Up hote hi CRM Dashboard khul jayega
   if (user) {
-    return <Dashboard user={user} onLogout={() => setUser(null)} />;
+    return <Dashboard user={user} onLogout={handleLogout} />;
   }
 
   return (

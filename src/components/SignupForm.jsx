@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { User, Mail, Lock, ArrowRight, Loader2 } from 'lucide-react';
+import { api } from '../api';
 
 export default function SignupForm({ onSuccess }) {
   const [formData, setFormData] = useState({
@@ -22,7 +23,7 @@ export default function SignupForm({ onSuccess }) {
 
   const strength = getStrength(formData.password);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (formData.password !== formData.confirmPassword) {
       setError('Passwords match nahi kar rahe hain.');
@@ -35,17 +36,27 @@ export default function SignupForm({ onSuccess }) {
 
     setError('');
     setLoading(true);
-    setTimeout(() => {
+
+    try {
+      const res = await api.signup({
+        name: formData.name,
+        email: formData.email,
+        password: formData.password
+      });
+      localStorage.setItem('nexus_token', res.token);
+      localStorage.setItem('nexus_user', JSON.stringify(res.user));
+      onSuccess(res.user);
+    } catch (err) {
+      setError(err.message);
+    } finally {
       setLoading(false);
-      onSuccess({ name: formData.name, email: formData.email });
-    }, 800);
+    }
   };
 
   return (
     <form onSubmit={handleSubmit}>
       <div className="form-header">
         <h1>Create an account</h1>
-        
       </div>
 
       {error && <div className="error-box">{error}</div>}
