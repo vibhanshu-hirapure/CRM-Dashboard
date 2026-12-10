@@ -21,7 +21,7 @@ import {
   Award,
   AlertTriangle
 } from 'lucide-react';
-import './dashboard.css';
+import './Dashboard.css';
 import DatePickerPopup from './DatePickerPopup';
 import { api } from '../api';
 
