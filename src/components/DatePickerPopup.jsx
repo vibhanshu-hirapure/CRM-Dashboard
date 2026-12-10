@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Calendar as CalendarIcon, ChevronLeft, ChevronRight } from 'lucide-react';
-import './dashboard.css';
+import './Dashboard.css';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
